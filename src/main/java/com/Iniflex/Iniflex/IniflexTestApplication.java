@@ -2,6 +2,7 @@ package com.Iniflex.Iniflex;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.Month;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -64,7 +65,7 @@ public class IniflexTestApplication {
 					cli.printFuncionarios();
 					break;
 				case 6:
-					cli.printFuncionarios();
+					cli.printPorMes(10);
 					break;
 				case 7:
 					cli.printFuncionarios();
@@ -93,6 +94,7 @@ class CLICommands {
 
 	private void printFuncionario(Funcionario funcionario){
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+		
 		System.out.printf("%-15s %-25s %-20s R$ %-10.2f%n",
                     funcionario.getNome(),
                     funcionario.getDataNascimento().format(formatter),
@@ -192,7 +194,7 @@ class CLICommands {
 	 * Imprime a quantidade de salários mínimos de cada funcionário.
 	 *
 	 * @param salarioMinimo Salário mínimo em double.
-	 */
+	*/
 	public void printQtdSalariosMinimos(double salarioMinimo){
 		System.out.printf("%-15s %-30s", "Nome", "Quantidade Salários Minimos");
 		System.out.println();
@@ -205,5 +207,19 @@ class CLICommands {
 		
 	}
 
-	
+	/**
+	 * Imprime funcionários que fazem aniversário no meses passados por parametro. 
+	 *
+	 * @param mes Salário mínimo em double.
+	*/
+	public void printPorMes(int mes){
+		System.out.printf("funcionários que fazem aniversário no mês %d e 12.", mes);
+		printCabecalho();
+		for(Funcionario funcionario: funcionarios){
+			Month mesFuncionario = funcionario.getDataNascimento().getMonth();
+			if(mesFuncionario.getValue() == mes){
+				printFuncionario(funcionario);
+			}
+		}
+	}
 }

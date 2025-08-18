@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 import com.Iniflex.Iniflex.model.Funcao;
 
 public class Funcionario extends Pessoa {
-    private String funcao;
+    private Funcao funcao;
     private BigDecimal salario;
 
     /**
@@ -21,13 +21,16 @@ public class Funcionario extends Pessoa {
      */
     public Funcionario(String nome, int dia, int mes, int ano, Funcao funcao, double long_salario) {
         super(nome, dia, mes, ano);
-        this.funcao = funcao.getFuncao();
+        this.funcao = funcao;
         this.salario = BigDecimal.valueOf(long_salario);
 
     }
+    public Funcao getKeyFuncao() {
+        return funcao;
+    }
 
     public String getFuncao() {
-        return funcao;
+        return funcao.getFuncao();
     }
 
     public BigDecimal getSalario() {

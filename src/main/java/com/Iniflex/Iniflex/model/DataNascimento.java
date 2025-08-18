@@ -7,9 +7,9 @@ public class DataNascimento {
     private LocalDate dataNascimento;
 
     /**
-    * @param dia Dia de nascimento funcionario
-    * @param mes Mes de nascimento funcionario
-    * @param ano Ano de nascimento funcionario
+    * @param dia Dia de nascimento
+    * @param mes Mes de nascimento
+    * @param ano Ano de nascimento
     */
     public DataNascimento(int dia, int mes, int ano){
         try {

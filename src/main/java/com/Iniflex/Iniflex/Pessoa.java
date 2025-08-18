@@ -1,24 +1,30 @@
 package com.Iniflex.Iniflex;
 
-/**
-    * @param args teste de parametro
-*/
+import java.time.LocalDate;
+
+import com.Iniflex.Iniflex.model.DataNascimento;
+
+
 public abstract class Pessoa {
     private String nome;
-    private int data_nascimento;
+    private LocalDate  data_nascimento;
 
-    public Pessoa(String nome, int data_nascimento) {
+    /**
+        * @param nome Nome da Pessoa
+        * @param dia Dia de nascimento
+        * @param mes Mes de nascimento
+        * @param ano Ano de nascimento
+    */
+    public Pessoa(String nome, int dia, int mes, int ano) {
         this.nome = nome;
-        this.data_nascimento = data_nascimento;
+        this.data_nascimento = new DataNascimento(dia, mes, ano).getDataNascimento();
     }
 
     public String getNome() {
         return nome;
     }
 
-    public int getIdade() {
+    public LocalDate  getDataNascimento() {
         return data_nascimento;
-    }
-
-    
+    } 
 }

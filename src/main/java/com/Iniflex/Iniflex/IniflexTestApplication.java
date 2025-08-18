@@ -1,6 +1,7 @@
 package com.Iniflex.Iniflex;
 
 import java.math.BigDecimal;
+import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.Month;
 import java.time.Period;
@@ -10,6 +11,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -92,15 +94,16 @@ public class IniflexTestApplication {
 
 class CLICommands {
 	List<Funcionario> funcionarios = new ArrayList<>();
+	NumberFormat nf = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
 
 	private void printFuncionario(Funcionario funcionario) {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-
-		System.out.printf("%-15s %-25s %-20s R$ %-10.2f%n",
+		String salarioFormatado = nf.format(funcionario.getSalario());
+		System.out.printf("%-15s %-25s %-20s %-10s%n",
 				funcionario.getNome(),
 				funcionario.getDataNascimento().format(formatter),
 				funcionario.getFuncao(),
-				funcionario.getSalario());
+				salarioFormatado);
 	}
 
 	private void printCabecalho() {
@@ -171,8 +174,7 @@ class CLICommands {
 	}
 
 	/**
-	 * Lista funcionários por função
-	 * @problems Caso a descrição da função seja diferente do enum
+	 * Lista funcionários por função.
 	 */
 	public void printFuncionariosPorFuncao() {
 		Map<Funcao, List<Funcionario>> funcionariosPorFuncao = new HashMap<>();
@@ -182,7 +184,6 @@ class CLICommands {
 
 		for (Funcionario funcionario : funcionarios) {
 			funcionariosPorFuncao.get(funcionario.getKeyFuncao()).add(funcionario);
-
 		}
 
 		for (Map.Entry<Funcao, List<Funcionario>> entry : funcionariosPorFuncao.entrySet()) {
@@ -203,7 +204,8 @@ class CLICommands {
 		for (Funcionario funcionario : funcionarios) {
 			salarios = salarios.add(funcionario.getSalario());
 		}
-		System.out.println("Valor total dos salários dos funcionários: R$" + salarios);
+		String salarioFormatado = nf.format(salarios);
+		System.out.println("Valor total dos salários dos funcionários: " + salarioFormatado);
 	}
 
 	/**
